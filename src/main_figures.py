@@ -11,7 +11,7 @@ ACC = pd.read_csv(RESULTS / "main_accuracy.csv")
 
 def arms():
     a = ACC[(ACC.analysis == "R2") & (ACC["size"] == "all")].set_index("arm").accuracy * 100
-    rows = [("none", "No statistics\n(single essay)", MUTED), ("ref_human", "Human text\n(Wikipedia)", ORANGE),
+    rows = [("none", "Source-language\nstatistics only", MUTED), ("ref_human", "Human text\n(Wikipedia)", ORANGE),
             ("ref_n2", "Outside models\n(Llama, Mistral, Qwen)", ORANGE), ("ref_original", "Same-date\ncandidates", BLUE),
             ("ref_n1", "Candidates,\n2 months later", BLUE), ("batch", "Full test batch\n(original method)", AQUA)]
     fig, ax = plt.subplots(figsize=(7.6, 3.9))
@@ -23,7 +23,7 @@ def arms():
     ax.set_xticks(range(len(rows)), [r[1] for r in rows], fontsize=8.5)
     ax.set_ylim(0, 55)
     ax.set_ylabel("Cross-language accuracy (%)")
-    ax.set_title("Which reference set fixes single-essay attribution? (R2, 42 pairs × 50 splits)", color=INK, fontsize=10.5, loc="left")
+    ax.set_title("Which reference set recovers cross-language accuracy? (RS, 42 pairs × 50 splits)", color=INK, fontsize=10.5, loc="left")
     style(ax)
     fig.tight_layout()
     fig.savefig(RESULTS / "fig_main_reference_arms.png", dpi=200)
@@ -44,7 +44,7 @@ def imbalance():
     ax.set_ylabel("Accuracy (%)")
     ax.set_ylim(20, 55)
     ax.legend(frameon=False, fontsize=8.5, loc="lower left")
-    ax.set_title("Lopsided batches hurt batch statistics, not a reference set (R3)", color=INK, fontsize=10.5, loc="left")
+    ax.set_title("Lopsided batches hurt batch statistics, not a reference set (LB)", color=INK, fontsize=10.5, loc="left")
     style(ax)
     fig.tight_layout()
     fig.savefig(RESULTS / "fig_main_imbalance.png", dpi=200)

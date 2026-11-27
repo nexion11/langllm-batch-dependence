@@ -1,0 +1,14 @@
+{
+  "ref_10": 45.2,
+  "ref_20": 45.9,
+  "ref_5": 43.2,
+  "src+tgt_10": 48.4,
+  "src+tgt_20": 52.2,
+  "src+tgt_5": 44.5,
+  "src+tgt_nonorm_10": 48.7,
+  "src+tgt_nonorm_20": 52.7,
+  "src+tgt_nonorm_5": 44.8,
+  "target_only_10": 43.8,
+  "target_only_20": 52.2,
+  "target_only_5": 35.5
+}

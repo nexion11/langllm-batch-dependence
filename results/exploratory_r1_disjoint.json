@@ -1,0 +1,8 @@
+{
+  "none": 0.2865,
+  "batch": 0.4913,
+  "matched": 0.3845,
+  "disjoint": 0.3818,
+  "recovery_matched": 0.479,
+  "recovery_disjoint": 0.466
+}

@@ -284,7 +284,7 @@ def main():
     for h, (t, fn, thr) in stat.items():
         est = fn(t.acc)
         bs = t.boot(brng, fn)
-        pvals[h] = float(np.mean(bs < thr))
+        pvals[h] = float((np.sum(bs < thr) + 1) / (len(bs) + 1))  # (k+1)/(B+1); never exactly 0
         hyp[h] = {"estimate": round(est, 4), "threshold": thr, "ci95": ci(bs), "p": round(pvals[h], 4)}
     for h, adj in holm(pvals).items():
         hyp[h].update(p_holm=round(adj, 4), holds=bool(adj < 0.05))
